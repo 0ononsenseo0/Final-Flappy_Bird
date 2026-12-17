@@ -1,0 +1,21 @@
+rootProject.name = 'Final-Flappy_Bird'
+
+// A list of which subprojects to load as part of the same larger project.
+// You can remove Strings from the list and reload the Gradle project
+// if you want to temporarily disable a subproject.
+def hasAndroidSdk = {
+  def sdkDir = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+  def localProps = new File(rootDir, 'local.properties')
+  if (!sdkDir && localProps.exists()) {
+    def props = new Properties()
+    localProps.withInputStream { props.load(it) }
+    sdkDir = props.getProperty('sdk.dir')
+  }
+  return sdkDir && new File(sdkDir).exists()
+}()
+
+if (hasAndroidSdk) {
+  include 'lwjgl3', 'core', 'android', 'html'
+} else {
+  include 'lwjgl3', 'core', 'html'
+}
